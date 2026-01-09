@@ -1,0 +1,131 @@
+<div class="">
+  <div style="height:100vh;">
+    <div class="">
+      <div class="shadow w-20 p-5 position-absolute top-50 start-50 translate-middle">
+        <form #registerForm="ngForm" (ngSubmit)="register(registerForm)">
+          <h4 class="display-6 text-center py-2">Admin Details</h4>
+          
+          <div class="">
+            <label for="username">Username</label>
+            <div class="">
+              <input id="username" required #username="ngModel" ngModel name="username" type="text"
+                class="form-control" placeholder="Enter customer name">
+              <div *ngIf="username.invalid && username.touched">
+                <small class="text-danger" *ngIf="username.errors?.['required']">Required</small>
+              </div>
+            </div>
+          </div><br>
+          
+          <div class="">
+            <label for="password">Password</label>
+            <div class="">
+              <input id="password" required #password="ngModel" ngModel name="password" type="text"
+                class="form-control" placeholder="Enter password name">
+              <div *ngIf="password.invalid && password.touched">
+                <small class="text-danger" *ngIf="password.errors?.['required']">Required</small>
+              </div>
+            </div>
+          </div><br>
+          
+          <div class="">
+            <label for="role">Role</label>
+            <div class="">
+              <input id="role" required #role="ngModel" ngModel name="role" type="text"
+                class="form-control" placeholder="Enter role">
+              <div *ngIf="role.invalid && role.touched">
+                <small class="text-danger" *ngIf="role.errors?.['required']">Required</small>
+              </div>
+            </div>
+          </div><br>
+  
+          <div class="form-group text-center">
+            <input class="btn btn-primary" type="submit" value="Submit">
+          </div>
+        </form>
+      </div>
+    </div>
+  </div><br>
+
+  <div class="mt-5">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Password/th>
+          <th>role</th>
+          <th>Edit</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let admin of AdminDetails">
+          <td>{{admin.id}}</td>
+          <td>{{admin.username}}</td>
+          <td>{{admin.password}}</td>
+          <td>{{admin.role}}</td>
+          <td>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="edit(admin)">Edit</button>
+          </td>
+          <td>
+            <button type="button" class="btn btn-danger" (click)="deleteAdmin(admin)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Update Order</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form #updateForm="ngForm" (ngSubmit)="updateAdmin()">
+            <h4 class="display-6 text-center py-2">Update Admin</h4>
+            
+            <div class="">
+              <label for="username">Customer Name</label>
+              <div class="">
+                <input id="username" required #username="ngModel" [(ngModel)]="AdminToUpdate.username" name="username" type="text"
+                  class="form-control" placeholder="Enter customer name">
+                <div *ngIf="username.invalid && username.touched">
+                  <small class="text-danger" *ngIf="username.errors?.['required']">Required</small>
+                </div>
+              </div>
+            </div><br>
+            
+            <div class="">
+              <label for="password">password Name</label>
+              <div class="">
+                <input id="password" required #password="ngModel" [(ngModel)]="AdminToUpdate.password" name="password" type="text"
+                  class="form-control" placeholder="Enter password name">
+                <div *ngIf="password.invalid && password.touched">
+                  <small class="text-danger" *ngIf="password.errors?.['required']">Required</small>
+                </div>
+              </div>
+            </div><br>
+            
+            <div class="">
+              <label for="role">role</label>
+              <div class="">
+                <input id="role" required #role="ngModel" [(ngModel)]="AdminToUpdate.role" name="role" type="text"
+                  class="form-control" placeholder="Enter role">
+                <div *ngIf="role.invalid && role.touched">
+                  <small class="text-danger" *ngIf="role.errors?.['required']">Required</small>
+                </div>
+              </div>
+            </div><br>
+  
+            <div class="form-group text-center">
+              <input class="btn btn-primary" type="submit" value="Update">
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
